@@ -1,0 +1,41 @@
+package com.javaweb.entity;
+
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "role")
+public class RoleEntity  {
+    private static final long serialVersionUID = -6525302831793188081L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "code")
+    private String code;
+
+    @Column(name = "createddate")
+    private Date createdDate;
+
+    @Column(name = "createdby")
+    private String createdBy;
+
+    @Column(name = "modifieddate")
+    private Date modifiedDate;
+
+    @Column(name = "modifiedby")
+    private String modifiedBy;
+
+    @OneToMany(mappedBy = "roleEntity", fetch = FetchType.LAZY)
+    private List<UserRoleEntity> userRoleEntities = new ArrayList<>();
+}
